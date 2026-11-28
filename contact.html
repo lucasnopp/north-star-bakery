@@ -33,6 +33,20 @@
                     <div class="form-group">
                         <label for="client-email">Email Address:</label>
                         <input type="email" id="client-email" name="client-email" required placeholder="jane@example.com">
+                    </div>              
+                 <div id="saved-info-bubble" class="saved-info-bubble">
+                    <div class="saved-info-details" id="saved-info-details" role="button" tabindex="0">
+                        <strong id="saved-customer-name"></strong>
+                        <br>
+                        <span id="saved-customer-email"></span>
+                        <br>
+                        <small>Click to use saved information</small>
+                     </div>
+
+                        <button type="button" class="saved-info-delete"
+                            id="delete-saved-info" aria-label="Delete saved information">
+                            ×
+                        </button>
                     </div>
                 </fieldset>
 
