@@ -15,7 +15,67 @@ if (dateInput) {
 }
 
 
-// 2. CONTACT & PRE-ORDER FORM SUBMISSION HANDLER
+// 2. SAVED CUSTOMER INFORMATION
+const nameInput = document.getElementById("client-name");
+const emailInput = document.getElementById("client-email");
+
+const savedBubble = document.getElementById("saved-info-bubble");
+const savedDetails = document.getElementById("saved-info-details");
+const savedName = document.getElementById("saved-customer-name");
+const savedEmail = document.getElementById("saved-customer-email");
+const deleteButton = document.getElementById("delete-saved-info");
+
+// Display saved information
+function displaySavedInfo() {
+    const name = localStorage.getItem("customerName");
+    const email = localStorage.getItem("customerEmail");
+
+    if (name && email && savedBubble) {
+        savedName.textContent = name;
+        savedEmail.textContent = email;
+        savedBubble.classList.add("show");
+    } else if (savedBubble) {
+        savedBubble.classList.remove("show");
+    }
+}
+
+// Save information as customer types
+function saveCustomerInfo() {
+    localStorage.setItem("customerName", nameInput.value.trim());
+    localStorage.setItem("customerEmail", emailInput.value.trim());
+}
+
+nameInput.addEventListener("input", saveCustomerInfo);
+emailInput.addEventListener("input", saveCustomerInfo);
+
+// Show saved information when page loads
+displaySavedInfo();
+
+// Click saved information to fill in fields
+function useSavedInfo() {
+    nameInput.value = localStorage.getItem("customerName") || "";
+    emailInput.value = localStorage.getItem("customerEmail") || "";
+    savedBubble.classList.remove("show");
+}
+
+savedDetails.addEventListener("click", useSavedInfo);
+
+// Allow keyboard selection
+savedDetails.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        useSavedInfo();
+    }
+});
+
+// Delete saved information using X
+deleteButton.addEventListener("click", () => {
+    localStorage.removeItem("customerName");
+    localStorage.removeItem("customerEmail");
+    savedBubble.classList.remove("show");
+});
+
+// 3. CONTACT & PRE-ORDER FORM SUBMISSION HANDLER
 const preorderForm = document.querySelector("form");
 
 if (preorderForm) {
