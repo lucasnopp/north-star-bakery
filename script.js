@@ -39,6 +39,9 @@ function displaySavedInfo() {
     }
 }
 
+// Call the function to display saved information
+displaySavedInfo();
+   
 // Save information as customer types
 function saveCustomerInfo() {
     localStorage.setItem("customerName", nameInput.value.trim());
