@@ -1,5 +1,18 @@
 document.addEventListener("DOMContentLoaded", () => {
-   // 1. DYNAMIC CALENDAR VALIDATOR
+   // 1. CUSTOMER INFORMATION OBJECT
+const customerInfo = {
+    name: "",
+    email: ""
+};
+   // 2. FORM FIELD OBJECT
+const formFields = {
+    name: document.getElementById("client-name"),
+    email: document.getElementById("client-email"),
+    pickupDate: document.getElementById("pickup-date"),
+    requestType: document.getElementById("request-type")
+};
+
+   // 3. DYNAMIC CALENDAR VALIDATOR
 // Prevents selecting past dates
 const dateInput = document.getElementById("pickup-date");
 
@@ -14,8 +27,7 @@ if (dateInput) {
     dateInput.setAttribute("min", minDateString);
 }
 
-
-// 2. SAVED CUSTOMER INFORMATION
+   // 4. SAVED CUSTOMER INFORMATION
 const nameInput = document.getElementById("client-name");
 const emailInput = document.getElementById("client-email");
 
@@ -78,7 +90,7 @@ deleteButton.addEventListener("click", () => {
     savedBubble.classList.remove("show");
 });
 
-// 3. CONTACT & PRE-ORDER FORM SUBMISSION HANDLER
+   // 5. CONTACT & PRE-ORDER FORM SUBMISSION HANDLER
 const preorderForm = document.querySelector("form");
 
 if (preorderForm) {
